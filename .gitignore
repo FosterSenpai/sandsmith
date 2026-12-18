@@ -1,11 +1,48 @@
-# Python-generated files
+# Python bytecode
 __pycache__/
-*.py[oc]
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Development caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ty_cache/
+
+# Build artifacts
 build/
 dist/
 wheels/
-*.egg-info
-.pytest_cache/
+*.egg-info/
 
-# Virtual environments
-.venv
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Game-generated files
+/saves/
+/logs/
+/screenshots/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Private documentation
+/docs/todo/
+/docs/ideas.md
