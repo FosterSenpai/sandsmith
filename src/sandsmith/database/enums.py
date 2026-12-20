@@ -28,3 +28,12 @@ class MovementType(IntEnum):
     LIQUID = 2                # Falls downward and flows laterally.
     GAS = 3                   # Spreads through available space.
     GRANULAR = 4              # Falls downward and slides diagonally.
+
+
+class MaterialID(IntEnum):
+    """Identifiers for materials."""
+
+    EMPTY = 0
+    SAND = 1
+    WATER = 2
+    STONE = 3
