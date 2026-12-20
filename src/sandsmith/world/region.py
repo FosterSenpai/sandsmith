@@ -10,7 +10,7 @@ import numpy as np
 class Region:
     """Stores the mutable cell state of a section of the world.
 
-    Access cell properties with material_ids[y,x].
+    Access cell properties with material_ids[x,y].
     """
 
     def __init__(self, width: int, height: int) -> None:
@@ -22,5 +22,5 @@ class Region:
         self.width = width
         self.height = height
 
-        # 2D access with [y,x] REMEMBER y,x not x,y
-        self.material_ids = np.zeros((height, width), dtype=np.uint16)
+        # 2D access with [x,y]
+        self.material_ids = np.zeros((width, height), dtype=np.uint16)

@@ -14,7 +14,7 @@ def test_region_construction() -> None:
     assert region.height == 8
 
     assert isinstance(region.material_ids, np.ndarray)
-    assert region.material_ids.shape == (8, 16)
+    assert region.material_ids.shape == (16, 8)
     assert region.material_ids.dtype == np.uint16
 
 
