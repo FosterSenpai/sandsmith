@@ -1,6 +1,6 @@
 import pytest
 
-from sandsmith.rendering.viewport import calculate_viewport
+from sandsmith.rendering.viewport import calculate_viewport, screen_to_cell
 
 
 @pytest.mark.parametrize(
@@ -43,3 +43,42 @@ def test_calculate_viewport_invalid_dimensions(
 ) -> None:
     with pytest.raises(ValueError, match="Screen and view"):
         calculate_viewport(screen_size, view_size)
+
+
+@pytest.mark.parametrize(
+    "viewport, mouse_position, expected",
+    [
+        ((320, 0, 1920, 1080), (320, 0), (0, 0)),
+        ((320, 0, 1920, 1080), (1280, 540), (320, 180)),
+        ((320, 0, 1920, 1080), (2239, 1079), (639, 359)),
+        ((320, 0, 1920, 1080), (319, 0), None),
+        ((320, 0, 1920, 1080), (2240, 0), None),
+        ((320, 0, 1920, 1080), (320, -1), None),
+        ((320, 0, 1920, 1080), (320, 1080), None),
+        ((0, 60, 1920, 1080), (0, 60), (0, 0)),
+        ((0, 60, 1920, 1080), (960, 600), (320, 180)),
+        ((0, 60, 1920, 1080), (0, 59), None),
+        ((0, 60, 1920, 1080), (0, 1140), None),
+    ],
+    ids=[
+        "first valid pixel",
+        "viewport center",
+        "last valid pixel",
+        "left black bar",
+        "right black bar",
+        "above viewport",
+        "below viewport",
+        "vertical viewport first pixel",
+        "vertical viewport center",
+        "top black bar",
+        "bottom black bar",
+    ],
+)
+def test_screen_to_cell_conversion(
+    viewport: tuple[int, int, int, int],
+    mouse_position: tuple[int, int],
+    expected: tuple[int, int] | None,
+) -> None:
+    view_size = (640, 360)
+
+    assert screen_to_cell(mouse_position, viewport, view_size) == expected
