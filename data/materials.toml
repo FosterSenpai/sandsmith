@@ -1,0 +1,41 @@
+# SAND
+[[materials]]
+id = 1
+name = "sand"
+color = [194, 178, 128]
+phase = "SOLID"
+movement_type = "GRANULAR"
+reference_density = 1600.0
+
+[materials.thermal_properties]
+specific_heat = 830
+thermal_conductivity = 0.25
+
+
+# WATER
+[[materials]]
+id = 2
+name = "water"
+color = [40,100,220]
+phase = "LIQUID"
+movement_type = "LIQUID"
+reference_density = 1000.0
+
+[materials.thermal_properties]
+specific_heat = 4184.0
+thermal_conductivity = 0.6
+
+
+# STONE
+[[materials]]
+id = 3
+name = "stone"
+color = [120,120,120]
+phase = "SOLID"
+movement_type = "STATIC"
+reference_density = 2700.0
+
+[materials.thermal_properties]
+specific_heat = 790.0
+thermal_conductivity = 2.5
+
