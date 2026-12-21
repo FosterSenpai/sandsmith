@@ -24,3 +24,4 @@ class Region:
 
         # 2D access with [x,y]
         self.material_ids = np.zeros((width, height), dtype=np.uint16)
+        self.shade_ids = np.zeros((width, height), dtype=np.uint8)

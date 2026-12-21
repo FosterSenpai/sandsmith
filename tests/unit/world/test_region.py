@@ -17,11 +17,16 @@ def test_region_construction() -> None:
     assert region.material_ids.shape == (16, 8)
     assert region.material_ids.dtype == np.uint16
 
+    assert isinstance(region.shade_ids, np.ndarray)
+    assert region.shade_ids.shape == (16, 8)
+    assert region.shade_ids.dtype == np.uint8
+
 
 def test_region_initially_empty() -> None:
     region = Region(16, 8)
 
     assert np.all(region.material_ids == MaterialID.EMPTY)
+    assert np.all(region.shade_ids == 0)
 
 
 @pytest.mark.parametrize(
@@ -49,6 +54,10 @@ def test_regions_have_independent_state() -> None:
     region_b = Region(16,8)
 
     region_a.material_ids[0, 0] = MaterialID.SAND
+    region_a.shade_ids[0, 0] = 3
 
     assert region_a.material_ids[0,0] == MaterialID.SAND
     assert region_b.material_ids[0,0] == MaterialID.EMPTY
+
+    assert region_a.shade_ids[0,0] == 3
+    assert region_b.shade_ids[0,0] == 0
