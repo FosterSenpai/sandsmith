@@ -1,9 +1,9 @@
-from sandsmith.database.database import MaterialDatabase
 from dataclasses import replace
 
 import numpy as np
 import pytest
 
+from sandsmith.database.database import MaterialDatabase
 from sandsmith.database.enums import MaterialID
 from sandsmith.database.lookup_tables import SHADE_COUNT, MaterialLookupTables
 from sandsmith.database.material import Material
@@ -40,16 +40,16 @@ def test_unregistered_material_lookup(
     assert np.array_equal(lookup_tables.lookup_color[material_id], (0, 0, 0))
     assert not lookup_tables.lookup_registry[material_id]
     # Unregistered materials should remain black
-    assert np.all(lookup_tables.lookup_shaded_color[material_id] is MaterialID.EMPTY)
+    assert np.all(lookup_tables.lookup_shaded_color[material_id] == 0)
 
 
 def test_lookup_tables_are_read_only(
     lookup_tables: MaterialLookupTables,
     material_list: list[Material],
 ) -> None:
-    with pytest.raises(ValueError, "read-only"):
+    with pytest.raises(ValueError, match="read-only"):
         lookup_tables.lookup_color[material_list[0].id] = (24, 25, 26)
-    with pytest.raises(ValueError, "read-only"):
+    with pytest.raises(ValueError, match="read-only"):
         lookup_tables.lookup_registry[material_list[0].id] = False
     with pytest.raises(ValueError, match="read-only"):
         lookup_tables.lookup_shaded_color[material_list[0].id, 0] = (24, 25, 26)
