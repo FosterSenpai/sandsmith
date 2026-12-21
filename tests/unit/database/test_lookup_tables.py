@@ -1,10 +1,10 @@
+from sandsmith.database.enums import MovementType
 from dataclasses import replace
 
 import numpy as np
 import pytest
 
 from sandsmith.database.database import MaterialDatabase
-from sandsmith.database.enums import MaterialID
 from sandsmith.database.lookup_tables import SHADE_COUNT, MaterialLookupTables
 from sandsmith.database.material import Material
 
@@ -19,6 +19,9 @@ def test_lookup_table_layout(lookup_tables: MaterialLookupTables) -> None:
     assert lookup_tables.lookup_shaded_color.shape == (65536, SHADE_COUNT, 3)
     assert lookup_tables.lookup_shaded_color.dtype == np.uint8
 
+    assert lookup_tables.lookup_movement_type.shape == (65536,)
+    assert lookup_tables.lookup_movement_type.dtype == np.uint8
+
 
 def test_registered_material_lookup(
     lookup_tables: MaterialLookupTables, material_list: list[Material]
@@ -27,6 +30,7 @@ def test_registered_material_lookup(
     for material in material_list:
         assert np.array_equal(lookup_tables.lookup_color[material.id], material.color)
         assert lookup_tables.lookup_registry[material.id]
+        assert lookup_tables.lookup_movement_type[material.id] == material.movement_type
 
 
 @pytest.mark.parametrize(
@@ -39,8 +43,9 @@ def test_unregistered_material_lookup(
 ) -> None:
     assert np.array_equal(lookup_tables.lookup_color[material_id], (0, 0, 0))
     assert not lookup_tables.lookup_registry[material_id]
-    # Unregistered materials should remain black
+
     assert np.all(lookup_tables.lookup_shaded_color[material_id] == 0)
+    assert lookup_tables.lookup_movement_type[material_id] == 0
 
 
 def test_lookup_tables_are_read_only(
@@ -53,7 +58,8 @@ def test_lookup_tables_are_read_only(
         lookup_tables.lookup_registry[material_list[0].id] = False
     with pytest.raises(ValueError, match="read-only"):
         lookup_tables.lookup_shaded_color[material_list[0].id, 0] = (24, 25, 26)
-
+    with pytest.raises(ValueError, match="read-only"):
+        lookup_tables.lookup_movement_type[material_list[0].id] = MovementType.GAS
 
 def test_default_shade_matches_base_color(
     lookup_tables: MaterialLookupTables, material_list: list[Material]

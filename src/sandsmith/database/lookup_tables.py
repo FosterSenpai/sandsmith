@@ -33,6 +33,7 @@ class MaterialLookupTables:
 
 
         self.lookup_registry = np.zeros((65536,), dtype=np.bool_)
+        self.lookup_movement_type = np.zeros(65536, dtype=np.uint8)
 
         # Setting lookup table values from materials in database
         for material in database.get_all_materials():
@@ -44,15 +45,17 @@ class MaterialLookupTables:
             # Ensure uint8 between 0 - 255
             np.clip(shaded_colors, 0, 255, out=shaded_colors)
             np.rint(shaded_colors, out=shaded_colors) # round
-            shaded_colors.astype(np.uint8)
             self.lookup_shaded_color[material.id] = shaded_colors
 
 
 
             self.lookup_registry[material.id] = True
 
+            self.lookup_movement_type[material.id] = material.movement_type
+
         # Make lookups immutable after building
         self.lookup_color.flags.writeable = False
         self.lookup_shaded_color.flags.writeable = False
         self.lookup_registry.flags.writeable = False
+        self.lookup_movement_type.flags.writeable = False
 
